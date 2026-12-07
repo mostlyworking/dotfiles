@@ -102,3 +102,7 @@ function agent() {
 # Added by flyctl installer
 export FLYCTL_INSTALL="$HOME/.fly"
 export PATH="$FLYCTL_INSTALL/bin:$PATH"
+
+
+# Added by Antigravity CLI installer
+export PATH="/Users/danvicente/.local/bin:$PATH"

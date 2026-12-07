@@ -25,6 +25,7 @@ return {
   { "vague-theme/vague.nvim", name = "vague" },
   { "idr4n/github-monochrome.nvim", name = "monochrome" },
   { "ronisbr/nano-theme.nvim", name = "nano-theme" },
+  { "oldjobobo/retro-82.nvim", name = "retro-82" },
   {
     "LazyVim/LazyVim",
     opts = {

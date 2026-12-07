@@ -14,6 +14,13 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
+-- Keep user-installed parsers and queries visible when lazy.nvim rebuilds the
+-- runtime path.
+local nvim_site = vim.fn.stdpath("data") .. "/site"
+if not vim.tbl_contains(vim.opt.rtp:get(), nvim_site) then
+  vim.opt.rtp:append(nvim_site)
+end
+
 require("lazy").setup({
   spec = {
     -- add LazyVim and import its plugins

@@ -16,12 +16,12 @@ return {
       scan_mode = "shallow",
       bind_to_cwd = false,
       follow_current_file = { enabled = false },
-      use_libuv_file_watcher = true,
+      use_libuv_file_watcher = false, -- refresh manually with R in the tree
       filtered_items = {
         visible = false,
         hide_dotfiles = false,
-        hide_gitignored = false,
-        hide_by_name = { ".venv", "__pycache__", ".git" },
+        hide_gitignored = true,
+        hide_by_name = { ".venv", "__pycache__", ".git", "node_modules", "bin", "obj" },
         never_show = {},
       },
     },

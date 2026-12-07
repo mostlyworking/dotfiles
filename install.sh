@@ -21,8 +21,8 @@ command -v bun >/dev/null 2>&1 || [ -x "$HOME/.bun/bin/bun" ] ||
   curl -fsSL https://bun.sh/install | bash
 
 step "Symlinks"
-# Without ~/.config, stow would link the whole directory into this repo.
-mkdir -p "$HOME/.config"
+# Without ~/.config and ~/.local/bin, stow would link the whole directory into this repo.
+mkdir -p "$HOME/.config" "$HOME/.local/bin"
 packages=()
 for dir in "$DOTFILES"/*/; do
   packages+=("$(basename "$dir")")

@@ -1,0 +1,9 @@
+#!/bin/sh
+# Called from agent hooks (Claude Code, Codex, Antigravity) when an agent finishes or waits for input.
+# Rings the bell in the agent's tmux pane, so tmux flags its window ("!") until you visit it.
+# Prints nothing: some agents read hook stdout as JSON.
+cat > /dev/null 2>&1
+[ -n "$TMUX_PANE" ] || exit 0
+tty=$(tmux display-message -p -t "$TMUX_PANE" '#{pane_tty}' 2>/dev/null) || exit 0
+[ -w "$tty" ] && printf '\a' > "$tty"
+exit 0

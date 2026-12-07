@@ -62,6 +62,16 @@ vim.api.nvim_create_autocmd("ColorScheme", {
       end
     end
 
+    -- Some themes (including Solarized) use strikethrough for spelling and
+    -- deprecated diagnostics. That makes ordinary Markdown words look like
+    -- Markdown ~~strikethrough~~, so keep the diagnostic cue as an underline.
+    for _, group in ipairs({ "SpellBad", "DiagnosticDeprecated" }) do
+      local hl = vim.api.nvim_get_hl(0, { name = group, link = false })
+      hl.strikethrough = false
+      hl.underline = true
+      vim.api.nvim_set_hl(0, group, hl)
+    end
+
     local kitty_export_path = vim.fn.expand("~/.config/kitty/nvim_export.conf")
     local kf = io.open(kitty_export_path, "w")
     if kf then
@@ -71,4 +81,20 @@ vim.api.nvim_create_autocmd("ColorScheme", {
 
     vim.fn.jobstart("kitty @ set-colors -a " .. kitty_export_path)
   end,
+})
+
+local function normalize_diagnostic_highlights()
+  for _, group in ipairs({ "SpellBad", "DiagnosticDeprecated" }) do
+    local hl = vim.api.nvim_get_hl(0, { name = group, link = false })
+    hl.strikethrough = false
+    hl.underline = true
+    hl.cterm = vim.tbl_extend("force", hl.cterm or {}, { strikethrough = false, underline = true })
+    vim.api.nvim_set_hl(0, group, hl)
+  end
+end
+
+normalize_diagnostic_highlights()
+
+vim.api.nvim_create_autocmd("VimEnter", {
+  callback = normalize_diagnostic_highlights,
 })
