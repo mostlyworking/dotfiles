@@ -1,0 +1,35 @@
+# One quiet line: path, git, active venv, slow-command time, then ❯ (red after a failed command).
+# Only the modules named in `format` are shown; no language versions.
+add_newline = false
+format = "$directory$git_branch$git_status$python$cmd_duration$character"
+
+[directory]
+# ~/dev/nova-monorepo/packages -> ~/d/n/packages
+fish_style_pwd_dir_length = 1
+truncation_length = 1
+truncate_to_repo = false
+format = "[$path]($style)[$read_only]($read_only_style) "
+
+[git_branch]
+symbol = " "
+format = "[$symbol$branch]($style) "
+
+[git_status]
+# ⇡ ahead, ⇣ behind, + staged, ! modified, ? untracked, ✘ deleted, = conflicted (stashes not shown)
+ahead = "⇡${count}"
+behind = "⇣${count}"
+diverged = "⇡${ahead_count}⇣${behind_count}"
+staged = "+${count}"
+modified = "!${count}"
+untracked = "?${count}"
+deleted = "✘${count}"
+stashed = ""
+format = "([$ahead_behind$all_status]($style) )"
+
+[python]
+# Only the name of an activated venv, e.g. (.venv)
+format = "[(\\($virtualenv\\) )]($style)"
+
+[cmd_duration]
+min_time = 2_000
+format = "[$duration]($style) "

@@ -12,6 +12,13 @@ bindkey "\e[1;3D" backward-word
 bindkey "\e[1;3C" forward-word
 
 bindkey "\e^?" backward-kill-word
+
+# History: large, shared live between tmux panes, no duplicates.
+# A command that starts with a space is not saved (useful for one-off secrets).
+HISTFILE="$HOME/.zsh_history"
+HISTSIZE=100000
+SAVEHIST=100000
+setopt SHARE_HISTORY EXTENDED_HISTORY HIST_IGNORE_ALL_DUPS HIST_IGNORE_SPACE HIST_REDUCE_BLANKS
 export PATH="$HOME/.cargo/bin:$PATH"
 export PATH="$PATH:$HOME/.dual-graph"
 
@@ -138,5 +145,18 @@ sx() {
   sel="$(sesh list | fzf --no-sort --prompt 'session> ')" && sesh connect "$sel"
 }
 
-# zoxide: `z <part of path>` jumps to a frequent folder, `zi` picks one with fzf. Keep last.
+# Prompt (config in ~/.config/starship.toml)
+command -v starship >/dev/null 2>&1 && eval "$(starship init zsh)"
+
+# Autosuggestions: grey ghost text from history; → accepts it.
+# Colour 244 (mid grey) rather than the default 8, which is the background colour in Solarized dark.
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=244"
+[ -f /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh ] &&
+  source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+
+# zoxide: `z <part of path>` jumps to a frequent folder, `zi` picks one with fzf.
 command -v zoxide >/dev/null 2>&1 && eval "$(zoxide init zsh)"
+
+# Syntax highlighting: must be sourced last so it sees every key binding defined above.
+[ -f /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ] &&
+  source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh

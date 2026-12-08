@@ -11,6 +11,9 @@
 	clean = git-lfs clean -- %f
 [push]
 	autoSetupRemote = true
+[branch]
+	# git branch: most recently committed first
+	sort = -committerdate
 [core]
 	pager = delta
 [interactive]
