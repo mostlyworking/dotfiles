@@ -105,7 +105,7 @@ export PATH="$FLYCTL_INSTALL/bin:$PATH"
 
 
 # Added by Antigravity CLI installer
-export PATH="/Users/danvicente/.local/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
 
 # zoxide: `z <part of path>` jumps to a frequent folder, `zi` picks one with fzf. Keep last.
 command -v zoxide >/dev/null 2>&1 && eval "$(zoxide init zsh)"

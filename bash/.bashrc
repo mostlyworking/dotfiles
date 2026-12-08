@@ -1,6 +1,6 @@
 # User-local CLI tools
-. "$HOME/.local/bin/env"
+[ -f "$HOME/.local/bin/env" ] && . "$HOME/.local/bin/env"
 
 
 # Added by Antigravity CLI installer
-export PATH="/Users/danvicente/.local/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
