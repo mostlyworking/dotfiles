@@ -1,0 +1,12 @@
+# gh dash: PRs across all your repos. Filters use GitHub search syntax; @me is whoever is logged in to gh.
+prSections:
+  - title: Needs my review
+    filters: is:open review-requested:@me
+  - title: My PRs
+    filters: is:open author:@me
+  - title: Involved
+    filters: is:open involves:@me -author:@me -review-requested:@me
+
+# Open diffs (`d` on a PR) in diffnav: a file tree beside delta's diff
+pager:
+  diff: diffnav

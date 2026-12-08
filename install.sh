@@ -21,10 +21,16 @@ command -v bun >/dev/null 2>&1 || [ -x "$HOME/.bun/bin/bun" ] ||
 step "gh extensions"
 # Installing an extension needs a GitHub login, so this waits until `gh auth login` has been run once.
 if gh auth status >/dev/null 2>&1; then
-  gh extension list | grep -q 'github/gh-stack' || gh extension install github/gh-stack
+  for ext in github/gh-stack dlvhdr/gh-dash; do
+    gh extension list | grep -q "$ext" || gh extension install "$ext"
+  done
 else
-  echo "Skipped: run 'gh auth login', then re-run this script to install gh-stack."
+  echo "Skipped: run 'gh auth login', then re-run this script to install gh-stack and gh-dash."
 fi
+
+step "tldr pages"
+# tealdeer downloads its help pages on first use; fetch them now so `tldr` works offline.
+tldr --update >/dev/null
 
 step "Symlinks"
 # Without ~/.config and ~/.local/bin, stow would link the whole directory into this repo.

@@ -107,5 +107,36 @@ export PATH="$FLYCTL_INSTALL/bin:$PATH"
 # Added by Antigravity CLI installer
 export PATH="$HOME/.local/bin:$PATH"
 
+# bat: same colours as delta
+export BAT_THEME="Solarized (dark)"
+
+# fzf: Ctrl-R fuzzy history, Ctrl-T fuzzy file pick (fd skips gitignored files, bat previews).
+# Alt-C is off: zoxide's `zi` does the same, and Option types characters in kitty.
+export FZF_DEFAULT_COMMAND='fd --type f --hidden --exclude .git'
+export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+export FZF_CTRL_T_OPTS="--preview 'bat --color=always --style=numbers --line-range=:300 {}'"
+export FZF_ALT_C_COMMAND=""
+command -v fzf >/dev/null 2>&1 && source <(fzf --zsh)
+
+# direnv: loads a folder's .envrc when you cd in, unloads it when you leave (`direnv allow` once per .envrc)
+command -v direnv >/dev/null 2>&1 && eval "$(direnv hook zsh)"
+
+# yazi: `y` opens the file manager; quitting with q leaves you in the folder you were browsing
+y() {
+  local tmp cwd
+  tmp="$(mktemp -t yazi-cwd.XXXXXX)"
+  command yazi "$@" --cwd-file="$tmp"
+  IFS= read -r -d '' cwd <"$tmp"
+  [ -n "$cwd" ] && [ "$cwd" != "$PWD" ] && builtin cd -- "$cwd"
+  rm -f -- "$tmp"
+}
+
+# sesh: `sx` picks a project (tmux sessions + zoxide folders) and attaches to its tmux session.
+# Inside tmux the same picker is prefix + s.
+sx() {
+  local sel
+  sel="$(sesh list | fzf --no-sort --prompt 'session> ')" && sesh connect "$sel"
+}
+
 # zoxide: `z <part of path>` jumps to a frequent folder, `zi` picks one with fzf. Keep last.
 command -v zoxide >/dev/null 2>&1 && eval "$(zoxide init zsh)"

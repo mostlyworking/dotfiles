@@ -1,0 +1,3 @@
+[global]
+# Print only "direnv: loading .envrc", not every variable it adds or removes
+hide_env_diff = true
