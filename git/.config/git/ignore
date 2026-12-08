@@ -1,0 +1,19 @@
+# Global gitignore: git reads ~/.config/git/ignore automatically in every repo.
+
+# macOS
+.DS_Store
+
+# Secrets and local env
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+
+# Editors
+*.swp
+*.swo
+.idea/
+.vscode/

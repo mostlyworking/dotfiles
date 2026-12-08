@@ -13,12 +13,18 @@ fi
 eval "$(/opt/homebrew/bin/brew shellenv)"
 brew bundle --file "$DOTFILES/Brewfile" --no-upgrade
 
-step "uv and bun"
-# Their own installers, not Homebrew. Shell PATH setup for both already lives in zsh/.zshrc.
-command -v uv >/dev/null 2>&1 || [ -x "$HOME/.local/bin/uv" ] ||
-  curl -LsSf https://astral.sh/uv/install.sh | sh
+step "bun"
+# Its own installer, not Homebrew. Shell PATH setup already lives in zsh/.zshrc.
 command -v bun >/dev/null 2>&1 || [ -x "$HOME/.bun/bin/bun" ] ||
   curl -fsSL https://bun.sh/install | bash
+
+step "gh extensions"
+# Installing an extension needs a GitHub login, so this waits until `gh auth login` has been run once.
+if gh auth status >/dev/null 2>&1; then
+  gh extension list | grep -q 'github/gh-stack' || gh extension install github/gh-stack
+else
+  echo "Skipped: run 'gh auth login', then re-run this script to install gh-stack."
+fi
 
 step "Symlinks"
 # Without ~/.config and ~/.local/bin, stow would link the whole directory into this repo.

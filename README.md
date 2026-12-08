@@ -12,7 +12,7 @@ git clone https://github.com/mostlyworking/dotfiles.git ~/.dotfiles
 `install.sh` is safe to re-run. It:
 
 1. installs Homebrew if missing, then everything in `Brewfile` (it never upgrades what is already installed);
-2. installs uv and bun with their own installers if missing;
+2. installs bun with its own installer if missing;
 3. symlinks each folder into `$HOME` with GNU Stow (it stops without changing anything if a real file is in the way);
 4. installs the tmux plugins and the Neovim plugins pinned in `nvim/.config/nvim/lazy-lock.json`.
 
