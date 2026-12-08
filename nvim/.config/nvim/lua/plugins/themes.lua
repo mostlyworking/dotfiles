@@ -21,7 +21,7 @@ return {
   { "rose-pine/neovim", name = "rose-pine" },
   { "vague-theme/vague.nvim" },
   { "https://codeberg.org/juanmilkah/anticuus.nvim" },
-  { "DanVicenteIhanus/cobaltnext.nvim", name = "cobaltnext" },
+  { "panjakub/cobaltnext.nvim", name = "cobaltnext" },
   { "vague-theme/vague.nvim", name = "vague" },
   { "idr4n/github-monochrome.nvim", name = "monochrome" },
   { "ronisbr/nano-theme.nvim", name = "nano-theme" },
